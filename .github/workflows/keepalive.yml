@@ -1,0 +1,11 @@
+name: HyperPulse 24/7 Cloud Keep-Alive
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep Render Singapore & Supabase Active
+        run: curl -fsS --max-time 60 https://hyperpulse-cloud.onrender.com/api/health
